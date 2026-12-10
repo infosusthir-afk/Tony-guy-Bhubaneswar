@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens ---------- */
+:root {
+  --ink: #050505;
+  --paper: #ffffff;
+  --ivory: #f4f1eb;
+  --champagne: #b59a70;
+  --ease-lux: cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-ivory: var(--ivory);
+  --color-champagne: var(--champagne);
+  --color-background: var(--ivory);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --ease-lux: cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+/* ---------- Base ---------- */
+html {
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--champagne);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--champagne);
+  outline-offset: 3px;
+}
+
+/* ---------- Typography helpers ---------- */
+.display {
+  font-family: var(--font-sans);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+  line-height: 0.88;
+}
+
+.serif-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(255 255 255 / 0.28);
+}
+
+/* ---------- Animation initial states ----------
+   Only hidden when motion is allowed AND JS can reveal them.
+   <noscript> override lives in app/layout.tsx. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal],
+  [data-stagger] > * {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  [data-clip] {
+    clip-path: inset(100% 0% 0% 0%);
+  }
+
+  [data-hero-line] {
+    transform: translateY(112%);
+  }
+
+  [data-hero-fade] {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-intro-curtain] {
+    display: none !important;
+  }
+}
+
+/* Scroll indicator */
+@keyframes scroll-line {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+.scroll-line {
+  animation: scroll-line 2.4s var(--ease-lux) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-line {
+    animation: none;
+    transform: scaleY(1);
+  }
+}
