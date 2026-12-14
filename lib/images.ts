@@ -1,9 +1,9 @@
 /**
  * Centralised image references.
  *
- * Current photography is royalty-free (Unsplash licence) and acts as editorial
- * placeholder art. To swap in real salon photography, replace the `src` values
- * below with files in /public (e.g. "/photos/hero.jpg") — nothing else changes.
+ * Current editorial photography is sourced from Unsplash and used under the
+ * Unsplash License. To swap in original salon photography, replace the `src`
+ * values below with files in /public — nothing else changes.
  * Remote hosts must be allowed in next.config.ts → images.remotePatterns.
  */
 
@@ -27,6 +27,41 @@ export const images = {
     src: u("1634449571010-02389ed0f9b0", 1800),
     alt: "Stylist cutting a client's hair in a professional salon",
     position: "50% 40%",
+  },
+  chakraSpa: {
+    src: u("1544161515-4ab6ce6db874", 1800),
+    alt: "Spa therapist pouring massage oil into a client's hand",
+    position: "50% 45%",
+  },
+  spaMassage: {
+    src: u("1519823551278-64ac92734fb1", 2000),
+    alt: "Therapist giving a calming back massage",
+    position: "50% 50%",
+  },
+  spaRitual: {
+    src: u("1540555700478-4be289fbecef", 1600),
+    alt: "Spa towel, candle and botanical products set out for a treatment",
+    position: "50% 50%",
+  },
+  spaFacial: {
+    src: u("1616394584738-fc6e612e71b9", 1800),
+    alt: "Client receiving a facial treatment",
+    position: "50% 45%",
+  },
+  spaNails: {
+    src: u("1604654894610-df63bc536371", 1600),
+    alt: "Close-up of a polished manicure with dark nail art",
+    position: "50% 50%",
+  },
+  salonSpace: {
+    src: u("1560066984-138dadb4c035", 1800),
+    alt: "Contemporary salon chairs and styling stations",
+    position: "50% 50%",
+  },
+  hairPortrait: {
+    src: u("1522337360788-8b13dee7a37e", 1800),
+    alt: "Long, healthy brunette hair shown from behind",
+    position: "50% 42%",
   },
 
   serviceCut: {
@@ -61,9 +96,9 @@ export const images = {
 
   gallery: [
     {
-      src: u("1547547700-b3954043b1b8", 1600),
-      alt: "Black and white portrait of a woman in a white fur dress",
-      position: "50% 25%",
+      src: u("1522337360788-8b13dee7a37e", 1800),
+      alt: "Long, healthy brunette hair shown from behind",
+      position: "50% 42%",
     },
     {
       src: u("1629397685944-7073f5589754", 1400),
@@ -78,8 +113,27 @@ export const images = {
       alt: "Client having her hair styled by a hairdresser",
     },
     {
-      src: u("1600948836101-f9ffda59d250", 1800),
-      alt: "Black salon chairs facing circular mirrors on a dark wall",
+      src: u("1560066984-138dadb4c035", 2000),
+      alt: "Contemporary salon chairs and styling stations",
+      position: "50% 50%",
+    },
+  ] satisfies SiteImage[],
+
+  spaGallery: [
+    {
+      src: u("1519823551278-64ac92734fb1", 2000),
+      alt: "Therapist giving a calming back massage",
+      position: "50% 50%",
+    },
+    {
+      src: u("1616394584738-fc6e612e71b9", 1800),
+      alt: "Client receiving a facial treatment",
+      position: "50% 45%",
+    },
+    {
+      src: u("1604654894610-df63bc536371", 1600),
+      alt: "Close-up of a polished manicure with dark nail art",
+      position: "50% 50%",
     },
   ] satisfies SiteImage[],
 

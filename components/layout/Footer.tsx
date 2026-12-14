@@ -9,7 +9,7 @@ const linkClass =
 
 export default function Footer() {
   return (
-    <footer className="relative bg-ink text-paper" aria-labelledby="footer-heading">
+    <footer id="visit" className="relative bg-ink text-paper" aria-labelledby="footer-heading">
       <h2 id="footer-heading" className="sr-only">
         {salon.fullName} – footer
       </h2>
@@ -50,7 +50,7 @@ export default function Footer() {
           </div>
 
           {/* Navigate */}
-          <nav aria-label="Footer" className="lg:col-span-2 lg:col-start-6">
+          <nav aria-label="Footer" className="lg:col-span-2 lg:col-start-5">
             <h3 className={colHeading}>Navigate</h3>
             <ul className="space-y-1 text-sm">
               {navigation.map((item) => (

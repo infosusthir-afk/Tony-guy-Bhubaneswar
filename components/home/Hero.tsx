@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import { gsap, useGSAP, EASE } from "@/lib/animations";
 import { images } from "@/lib/images";
-import { booking } from "@/lib/salon";
 import Button from "@/components/ui/Button";
 import EditorialImage from "@/components/ui/EditorialImage";
 import Logo from "@/components/ui/Logo";
@@ -158,11 +157,12 @@ export default function Hero() {
 
           <h1
             id="hero-heading"
+            aria-label="Beauty is an Expression."
             className="display text-[clamp(3.2rem,9.4vw,9.5rem)]"
           >
             <span className="block overflow-hidden pb-[0.06em]">
               <span data-hero-line className="block">
-                Beauty is an
+                Beauty is an{" "}
               </span>
             </span>
             <span className="block overflow-hidden pb-[0.12em]">
@@ -188,8 +188,8 @@ export default function Hero() {
             <Button href="/services" variant="light">
               Explore Our Services
             </Button>
-            <Button href={booking.href} variant="outline-light" arrow={false}>
-              Book Your Appointment
+            <Button href="/spa" variant="outline-light" arrow={false}>
+              Discover Chakra Spa
             </Button>
           </div>
         </div>

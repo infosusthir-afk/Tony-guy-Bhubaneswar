@@ -95,18 +95,19 @@ export const booking = {
 
 export const navigation = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "Gallery", href: "/gallery" },
-  { label: "Stylists", href: "/stylists" },
-  { label: "Contact", href: "/contact" },
+  { label: "Chakra Spa", href: "/spa" },
+  { label: "Contact", href: "/#visit" },
 ] as const;
 
 export type Service = {
   slug: string;
   title: string;
   description: string;
-  image: Exclude<keyof typeof import("./images").images, "gallery">;
+  image: Exclude<
+    keyof typeof import("./images").images,
+    "gallery" | "spaGallery"
+  >;
   /** Optional. Leave undefined until real pricing is supplied; nothing is shown. */
   price?: string;
 };
@@ -118,6 +119,7 @@ export const services: Service[] = [
     description:
       "Precision cutting and finishing, shaped around your face, your hair and your routine.",
     image: "serviceCut",
+    price: "From ₹299",
   },
   {
     slug: "hair-colour",
@@ -125,6 +127,7 @@ export const services: Service[] = [
     description:
       "From soft dimension to bold statements, colour designed to complement you.",
     image: "serviceColour",
+    price: "From ₹299",
   },
   {
     slug: "hair-treatments",
@@ -132,6 +135,7 @@ export const services: Service[] = [
     description:
       "Restorative care that supports the look, feel and condition of your hair.",
     image: "serviceTreatment",
+    price: "From ₹1,999",
   },
   {
     slug: "hair-spa",
@@ -139,6 +143,7 @@ export const services: Service[] = [
     description:
       "A calming, nourishing ritual to refresh the scalp and leave hair feeling renewed.",
     image: "serviceSpa",
+    price: "From ₹1,999",
   },
   {
     slug: "hair-smoothening",
@@ -146,6 +151,7 @@ export const services: Service[] = [
     description:
       "Sleek, polished texture with a smooth, manageable finish.",
     image: "serviceSmoothening",
+    price: "From ₹3,999",
   },
   {
     slug: "bridal-occasion-styling",
@@ -153,6 +159,7 @@ export const services: Service[] = [
     description:
       "Considered styling for weddings and the moments you want to remember.",
     image: "serviceBridal",
+    price: "From ₹699",
   },
   {
     slug: "mens-grooming",
@@ -160,6 +167,7 @@ export const services: Service[] = [
     description:
       "Sharp cuts and refined grooming with contemporary finishing.",
     image: "serviceMens",
+    price: "From ₹199",
   },
 ];
 

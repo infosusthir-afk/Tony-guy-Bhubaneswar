@@ -41,6 +41,7 @@ export default function EditorialImage({
       fill
       sizes={sizes}
       priority={priority}
+      quality={85}
       loading={priority ? undefined : "lazy"}
       onError={() => setFailed(true)}
       style={{ objectPosition: image.position ?? "50% 50%" }}
