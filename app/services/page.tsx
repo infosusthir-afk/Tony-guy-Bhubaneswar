@@ -46,12 +46,12 @@ const sectionPresentation: Record<
 } as const;
 
 export const metadata: Metadata = {
-  title: "TONI&GUY Services & Rate Card",
+  title: "TONI&GUY Hair & Beauty Services",
   description:
     "Explore TONI&GUY Bhubaneswar haircuts, colour, treatments, makeup and grooming services.",
   alternates: { canonical: "/services" },
   openGraph: {
-    title: "TONI&GUY Services & Rate Card | Bhubaneswar",
+    title: "TONI&GUY Hair & Beauty Services | Bhubaneswar",
     description:
       "Discover professional haircuts, colour, treatments and occasion styling at TONI&GUY Bhubaneswar.",
     url: "/services",
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "TONI&GUY Services | Bhubaneswar",
     description:
-      "Explore professional hair services and the TONI&GUY Bhubaneswar rate card.",
+      "Explore professional hair, colour, treatment and occasion styling services at TONI&GUY Bhubaneswar.",
     images: [images.salonSpace.src],
   },
 };
@@ -156,7 +156,8 @@ export default function ServicesPage() {
             </div>
             <p className="max-w-xl text-sm leading-[1.85] text-ink/65 lg:justify-self-end">
               A curated menu of professional hairdressing and beauty services.
-              Pricing can vary with hair length, density and consultation.
+              Every service is tailored to your hair, personal style and
+              consultation.
             </p>
           </div>
         </div>
@@ -196,7 +197,6 @@ export default function ServicesPage() {
                     image={presentation.image}
                     sizes="(min-width: 1280px) 48vw, 100vw"
                     className="aspect-[16/7] w-full sm:aspect-[2.4/1]"
-                    parallax={0.025}
                   >
                     <div
                       aria-hidden
@@ -218,11 +218,14 @@ export default function ServicesPage() {
                   </ImageFrame>
 
                   <ul className="divide-y divide-ink/8 px-5 py-2 sm:px-7">
-                    {section.items.map((item) => (
+                    {section.items.map((item, itemIndex) => (
                       <li
-                        key={`${section.title}-${item.name}-${item.price}`}
-                        className="group/row grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 py-3.5 transition-colors sm:py-4"
+                        key={`${section.title}-${item.name}-${itemIndex}`}
+                        className="group/row grid grid-cols-[2rem_minmax(0,1fr)] items-center gap-x-3 gap-y-1 py-3.5 transition-colors sm:py-4"
                       >
+                        <span className="font-serif text-base italic tabular-nums text-champagne/75 transition-colors group-hover/row:text-champagne">
+                          {String(itemIndex + 1).padStart(2, "0")}
+                        </span>
                         <span className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1 text-[0.88rem] leading-snug text-ink/75 transition-colors group-hover/row:text-ink sm:text-[0.95rem]">
                           <span>{item.name}</span>
                           {item.note && (
@@ -230,9 +233,6 @@ export default function ServicesPage() {
                               {item.note}
                             </span>
                           )}
-                        </span>
-                        <span className="whitespace-nowrap rounded-full bg-[#f1ece3] px-3 py-1 text-right text-xs font-semibold tabular-nums text-ink sm:text-sm">
-                          {item.price}
                         </span>
                       </li>
                     ))}
@@ -242,10 +242,6 @@ export default function ServicesPage() {
             })}
           </div>
 
-          <p className="mt-10 border-t border-ink/15 pt-5 text-xs leading-relaxed text-ink/50">
-            Prices are subject to hair length, density and technical
-            requirements. Government taxes, if applicable, are added at billing.
-          </p>
         </div>
       </section>
 

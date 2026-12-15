@@ -35,7 +35,6 @@ export default function EditorialGallery() {
               image={g1}
               sizes="(min-width: 1024px) 45vw, 100vw"
               className="aspect-[4/5] w-full"
-              parallax={0.05}
             />
           </figure>
 
@@ -77,7 +76,6 @@ export default function EditorialGallery() {
               image={g5}
               sizes="(min-width: 1024px) 55vw, 100vw"
               className="aspect-[16/10] w-full lg:aspect-[16/9]"
-              parallax={0.05}
             />
             <figcaption className="eyebrow mt-4 text-[0.62rem] text-ink/55">
               04 — The Space

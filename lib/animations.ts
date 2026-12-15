@@ -28,7 +28,6 @@ const MOTION_QUERY = "(prefers-reduced-motion: no-preference)";
  *   data-reveal            fade + rise in (optional data-reveal-delay="0.2")
  *   data-stagger           children fade + rise in sequence
  *   data-clip              image frame reveals via clip-path (child [data-scale] settles from zoom)
- *   data-parallax="0.08"   element drifts vertically while its parent scrolls through view
  *
  * Everything lives in a gsap.matchMedia context, so it is reverted on unmount and
  * is skipped entirely when the user prefers reduced motion (CSS already shows
@@ -91,23 +90,6 @@ export function initScrollAnimations(scope: Element) {
       }
     });
 
-    q("[data-parallax]").forEach((el) => {
-      const amount = Number(el.getAttribute("data-parallax") ?? 0.08) * 100;
-      gsap.fromTo(
-        el,
-        { yPercent: -amount },
-        {
-          yPercent: amount,
-          ease: "none",
-          scrollTrigger: {
-            trigger: el.parentElement ?? el,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true,
-          },
-        }
-      );
-    });
   });
 
   return () => mm.revert();

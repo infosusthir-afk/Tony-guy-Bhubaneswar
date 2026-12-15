@@ -71,7 +71,6 @@ export default function BrandIntro() {
             image={images.intro}
             sizes="(min-width: 1024px) 48vw, 100vw"
             className="aspect-[4/5] w-full lg:aspect-[5/6]"
-            parallax={0.06}
             hoverZoom={false}
           />
           <p

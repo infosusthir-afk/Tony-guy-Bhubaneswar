@@ -16,7 +16,6 @@ export default function ChakraSpaPreview() {
             image={images.chakraSpa}
             sizes="(min-width: 1024px) 58vw, 100vw"
             className="aspect-[4/5] w-full lg:aspect-[16/10]"
-            parallax={0.04}
           />
         </div>
 

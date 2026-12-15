@@ -7,8 +7,6 @@ type Props = {
   /** Tailwind aspect / sizing classes for the frame, e.g. "aspect-[4/5]". */
   className?: string;
   priority?: boolean;
-  /** Subtle vertical drift while scrolling (0 disables). */
-  parallax?: number;
   /** Zoom the photo slightly when the parent `.group` is hovered. */
   hoverZoom?: boolean;
   /** Clip-path reveal on scroll (driven by lib/animations). */
@@ -20,7 +18,6 @@ type Props = {
  * Editorial image frame. Layers (outer → inner):
  *   [data-clip]     reveal mask
  *   [data-scale]    settle-from-zoom
- *   [data-parallax] scroll drift (image is oversized so edges never show)
  *   <img>           hover zoom via CSS
  */
 export default function ImageFrame({
@@ -28,7 +25,6 @@ export default function ImageFrame({
   sizes,
   className = "",
   priority = false,
-  parallax = 0,
   hoverZoom = true,
   reveal = true,
   children,
@@ -39,12 +35,7 @@ export default function ImageFrame({
       className={`relative overflow-hidden bg-ink/90 ${className}`}
     >
       <div data-scale className="absolute inset-0">
-        <div
-          {...(parallax ? { "data-parallax": String(parallax) } : {})}
-          className={`absolute inset-x-0 ${
-            parallax ? "-inset-y-[10%]" : "inset-y-0"
-          }`}
-        >
+        <div className="absolute inset-0">
           <EditorialImage
             image={image}
             sizes={sizes}

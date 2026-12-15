@@ -12,7 +12,7 @@ export default function AppointmentCTA() {
     >
       {/* Atmosphere: dimmed salon photography + oversized outlined wordmark */}
       <div aria-hidden className="absolute inset-0 -z-20 opacity-30">
-        <div data-parallax="0.06" className="absolute inset-x-0 -inset-y-[8%]">
+        <div className="absolute inset-0">
           <EditorialImage
             image={images.cta}
             sizes="100vw"

@@ -32,7 +32,7 @@ function ServiceCard({
     <li className={span}>
       <Link
         href={`/services#${service.slug}`}
-        className="group relative block"
+        className="group relative block shadow-[0_20px_55px_-42px_rgba(5,5,5,0.7)] transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-[0_28px_65px_-40px_rgba(5,5,5,0.6)]"
         aria-label={`Explore ${service.title}`}
       >
         <ImageFrame
@@ -55,11 +55,6 @@ function ServiceCard({
             <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-700 ease-[var(--ease-lux)] group-hover:grid-rows-[1fr] group-focus-visible:grid-rows-[1fr] max-lg:grid-rows-[1fr]">
               <p className="overflow-hidden text-sm leading-relaxed text-paper/80">
                 <span className="mt-3 block max-w-sm">{service.description}</span>
-                {service.price && (
-                  <span className="eyebrow mt-3 block text-champagne">
-                    {service.price}
-                  </span>
-                )}
               </p>
             </div>
             <span className="mt-5 flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.24em]">

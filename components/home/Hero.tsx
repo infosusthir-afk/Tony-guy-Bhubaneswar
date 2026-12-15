@@ -47,11 +47,10 @@ export default function Hero() {
           // reads the CSS translate as pixels and yPercent: 0 would not clear it.
           gsap.set("[data-hero-line]", { y: 0, yPercent: 112 });
           gsap.set("[data-hero-image]", { scale: 1.3 });
-          gsap.set("[data-hero-fade]", { y: 24 });
+          gsap.set("[data-hero-fade]", { autoAlpha: 0, y: 24 });
+          gsap.set("[data-intro-curtain]", { autoAlpha: seen ? 0 : 1 });
 
-          if (seen) {
-            gsap.set("[data-intro-curtain]", { autoAlpha: 0 });
-          } else {
+          if (!seen) {
             tl.fromTo(
               "[data-intro-logo]",
               { autoAlpha: 0, y: 20 },
@@ -117,21 +116,21 @@ export default function Hero() {
     <section
       ref={root}
       aria-labelledby="hero-heading"
-      className="relative isolate flex h-[100svh] min-h-[640px] w-full items-end overflow-hidden bg-ink text-paper"
+      className="relative isolate flex h-svh min-h-160 w-full items-end overflow-hidden bg-ink text-paper"
     >
       {/* Page-entrance curtain */}
       <div
         data-intro-curtain
         aria-hidden
-        className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center bg-ink"
+        className="pointer-events-none invisible absolute inset-0 z-30 flex items-center justify-center bg-ink"
       >
         <div data-intro-logo className="w-52 sm:w-72">
-          <Logo tone="light" asLink={false} className="w-full" />
+          <Logo tone="light" asLink={false} className="w-full" priority />
         </div>
       </div>
 
       {/* Photography */}
-      <div data-hero-parallax className="absolute inset-x-0 -top-[7%] bottom-[-7%] -z-10">
+      <div data-hero-parallax className="absolute inset-x-0 top-[-7%] bottom-[-7%] -z-10">
         <div data-hero-image className="absolute inset-0 will-change-transform">
           <EditorialImage image={images.hero} sizes="100vw" priority />
         </div>

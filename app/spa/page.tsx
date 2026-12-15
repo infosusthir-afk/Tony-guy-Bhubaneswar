@@ -24,7 +24,7 @@ const categoryImages: Record<string, SiteImage> = {
 export const metadata: Metadata = {
   title: "Chakra Urban Spa | Spa & Massage in Bhubaneswar",
   description:
-    "Discover Chakra Urban Spa in Bhubaneswar. Explore reflexology, massage therapies, facials, body scrubs, nail care and waxing with prices.",
+    "Discover Chakra Urban Spa in Bhubaneswar. Explore reflexology, massage therapies, facials, body scrubs, nail care and waxing services.",
   alternates: { canonical: "/spa" },
   keywords: [
     "Chakra Urban Spa Bhubaneswar",
@@ -170,7 +170,6 @@ export default function SpaPage() {
                     image={image}
                     sizes="(min-width: 1024px) 48vw, 100vw"
                     className={`w-full ${index === 0 ? "aspect-[5/4] sm:aspect-[4/3]" : "aspect-[4/5]"}`}
-                    parallax={index === 0 ? 0.035 : 0}
                   />
                   <figcaption className="eyebrow mt-3 text-[0.62rem] text-paper/55">
                     0{index + 1} — {captions[index]}
@@ -232,7 +231,6 @@ export default function SpaPage() {
                   image={categoryImages[section.title]}
                   sizes="(min-width: 768px) 50vw, 100vw"
                   className="aspect-[16/7] w-full sm:aspect-[2.4/1]"
-                  parallax={0.02}
                 >
                   <div
                     aria-hidden
@@ -256,11 +254,14 @@ export default function SpaPage() {
                 </ImageFrame>
 
                 <ul className="divide-y divide-[#8a7048]/12 px-5 py-2 sm:px-7">
-                  {section.items.map((item) => (
+                  {section.items.map((item, itemIndex) => (
                     <li
-                      key={`${section.title}-${item.name}-${item.price}-${item.note ?? ""}`}
-                      className="group/row grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 py-3.5 transition-colors hover:bg-[#f3efe8] sm:py-4"
+                      key={`${section.title}-${item.name}-${item.note ?? ""}-${itemIndex}`}
+                      className="group/row grid grid-cols-[2rem_minmax(0,1fr)] items-center gap-x-3 gap-y-1 py-3.5 transition-colors hover:bg-[#f3efe8] sm:py-4"
                     >
+                      <span className="font-serif text-base italic tabular-nums text-[#9b8155]/75 transition-colors group-hover/row:text-[#8a7048]">
+                        {String(itemIndex + 1).padStart(2, "0")}
+                      </span>
                       <span className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1 text-[0.88rem] leading-snug text-ink/80 sm:text-[0.95rem]">
                         <span>{item.name}</span>
                         {item.note && (
@@ -268,9 +269,6 @@ export default function SpaPage() {
                             {item.note}
                           </span>
                         )}
-                      </span>
-                      <span className="whitespace-nowrap rounded-full bg-[#f1ece3] px-3 py-1 text-right text-xs font-semibold tabular-nums text-[#302b22] sm:text-sm">
-                        {item.price}
                       </span>
                     </li>
                   ))}

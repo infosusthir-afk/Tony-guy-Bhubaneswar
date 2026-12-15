@@ -83,30 +83,6 @@ body {
   -webkit-text-stroke: 1px rgb(255 255 255 / 0.28);
 }
 
-/* ---------- Animation initial states ----------
-   Only hidden when motion is allowed AND JS can reveal them.
-   <noscript> override lives in app/layout.tsx. */
-@media (prefers-reduced-motion: no-preference) {
-  [data-reveal],
-  [data-stagger] > * {
-    opacity: 0;
-    visibility: hidden;
-  }
-
-  [data-clip] {
-    clip-path: inset(100% 0% 0% 0%);
-  }
-
-  [data-hero-line] {
-    transform: translateY(112%);
-  }
-
-  [data-hero-fade] {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   [data-intro-curtain] {
     display: none !important;
