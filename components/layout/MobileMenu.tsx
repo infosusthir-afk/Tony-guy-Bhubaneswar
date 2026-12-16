@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { Phone, MapPin } from "lucide-react";
 import { gsap, useGSAP, EASE } from "@/lib/animations";
-import { navigation, salon, booking } from "@/lib/salon";
+import { headerNavigation, salon, booking } from "@/lib/salon";
 import Button from "@/components/ui/Button";
 
 type Props = {
@@ -105,7 +105,7 @@ export default function MobileMenu({ open, onClose, pathname }: Props) {
       <div className="mx-auto flex h-full w-full max-w-[1600px] flex-col justify-between px-6 pb-8 pt-28 sm:px-10">
         <nav aria-label="Mobile">
           <ul className="space-y-1">
-            {navigation.map((item, i) => {
+            {headerNavigation.map((item, i) => {
               const active = pathname === item.href;
               return (
                 <li key={item.href} className="overflow-hidden">

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ScrollTrigger, useGSAP } from "@/lib/animations";
-import { navigation, booking } from "@/lib/salon";
+import { headerNavigation, booking } from "@/lib/salon";
 import Logo from "@/components/ui/Logo";
 import Button from "@/components/ui/Button";
 import MobileMenu from "./MobileMenu";
@@ -83,7 +83,7 @@ export default function Header() {
             className="absolute left-1/2 hidden -translate-x-1/2 lg:block"
           >
             <ul className="flex items-center gap-10">
-              {navigation.map((item) => {
+              {headerNavigation.map((item) => {
                 const active = pathname === item.href;
                 return (
                   <li key={item.href}>

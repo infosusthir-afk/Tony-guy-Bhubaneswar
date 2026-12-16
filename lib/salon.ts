@@ -16,12 +16,7 @@ const addressLines = [
 const fullAddress =
   "Cult Building, Plot No. 38/1, Technology Corridor, Infocity, Patia, Bhubaneswar, Odisha 751024";
 
-/**
- * WhatsApp: leave `null` until a verified WhatsApp Business number is
- * confirmed by the owner. While null, appointment CTAs fall back to the phone.
- * Format: country code + number, digits only (e.g. "919556052111").
- */
-const whatsappNumber: string | null = null;
+const whatsappNumber = phoneDigits;
 
 export const salon = {
   name: "TONI&GUY",
@@ -85,7 +80,7 @@ export const salon = {
   ],
 } as const;
 
-/** Primary appointment action: WhatsApp when verified, otherwise phone. */
+/** Primary appointment action. */
 export const booking = {
   href: salon.whatsapp.href ?? salon.phone.href,
   label: "Book Your Appointment",
@@ -98,6 +93,13 @@ export const navigation = [
   { label: "Services", href: "/services" },
   { label: "Chakra Spa", href: "/spa" },
   { label: "Contact", href: "/#visit" },
+] as const;
+
+export const headerNavigation = [
+  { label: "Home", href: "/" },
+  { label: "Services", href: "/services" },
+  { label: "Chakra Spa", href: "/spa" },
+  { label: "Contact", href: booking.href },
 ] as const;
 
 export type Service = {

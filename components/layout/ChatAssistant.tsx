@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { chakraRateCard, toniRateCard } from "@/lib/rateCards";
 import type { RateItem, RateSection } from "@/lib/rateCards";
-import { salon } from "@/lib/salon";
+import { booking, salon } from "@/lib/salon";
 
 type VisitPath = "salon" | "spa";
 type View = "welcome" | "categories" | "detail";
@@ -282,12 +282,14 @@ export default function ChatAssistant() {
                   More services
                 </button>
                 <a
-                  href={salon.phone.href}
-                  aria-label={`Call ${salon.phone.display} to book`}
+                  href={booking.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Book an appointment via WhatsApp"
                   className="flex min-h-11 flex-1 items-center justify-center gap-2 bg-ink px-3 text-[0.67rem] font-semibold uppercase tracking-[0.1em] text-paper transition-colors hover:bg-champagne hover:text-ink"
                 >
-                  <Phone aria-hidden className="size-3.5" strokeWidth={1.5} />
-                  Call to book
+                  <MessageCircle aria-hidden className="size-3.5" strokeWidth={1.5} />
+                  Book via WhatsApp
                 </a>
               </div>
             )}
