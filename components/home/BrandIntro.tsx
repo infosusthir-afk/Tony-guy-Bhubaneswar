@@ -59,8 +59,8 @@ export default function BrandIntro() {
             </ul>
 
             <div data-reveal className="mt-12">
-              <Button href="/about" variant="outline-dark">
-                Discover Our Story
+              <Button href="/services" variant="outline-dark">
+                Explore Our Services
               </Button>
             </div>
           </div>

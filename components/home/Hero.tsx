@@ -151,7 +151,7 @@ export default function Hero() {
             className="eyebrow mb-7 flex items-center gap-4 text-champagne"
           >
             <span aria-hidden className="h-px w-10 bg-champagne" />
-            The Art of Hairdressing
+            TONI&amp;GUY Salon · Infocity, Patia
           </p>
 
           <h1
@@ -180,8 +180,8 @@ export default function Hero() {
             data-hero-fade
             className="max-w-md text-[0.95rem] leading-relaxed text-paper/80 sm:text-base"
           >
-            Discover the art of professional hairdressing, personalised styling
-            and contemporary beauty at TONI&amp;GUY, Bhubaneswar.
+            Visit TONI&amp;GUY, a hair salon in Infocity, Patia, Bhubaneswar for
+            professional haircuts, styling, colour and treatments.
           </p>
           <div data-hero-fade className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button href="/services" variant="light">

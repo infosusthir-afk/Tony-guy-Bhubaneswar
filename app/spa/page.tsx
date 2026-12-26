@@ -22,20 +22,14 @@ const categoryImages: Record<string, SiteImage> = {
 };
 
 export const metadata: Metadata = {
-  title: "Chakra Urban Spa | Spa & Massage in Bhubaneswar",
+  title: { absolute: "Chakra Urban Spa in Bhubaneswar | Massage & Wellness" },
   description:
-    "Discover Chakra Urban Spa in Bhubaneswar. Explore reflexology, massage therapies, facials, body scrubs, nail care and waxing services.",
+    "Discover Chakra Urban Spa in Bhubaneswar for massage therapies, reflexology, facials, body scrubs, nail care and waxing.",
   alternates: { canonical: "/spa" },
-  keywords: [
-    "Chakra Urban Spa Bhubaneswar",
-    "Spa in Bhubaneswar",
-    "Massage in Bhubaneswar",
-    "Facial and spa treatments Bhubaneswar",
-  ],
   openGraph: {
-    title: "Chakra Urban Spa | Spa & Massage in Bhubaneswar",
+    title: "Chakra Urban Spa in Bhubaneswar | Massage & Wellness",
     description:
-      "Explore spa rituals, massage therapies, facials and wellness services at Chakra Urban Spa.",
+      "Explore massage therapies, facials and wellness services at Chakra Urban Spa in Bhubaneswar.",
     url: "/spa",
     images: [
       {
@@ -50,7 +44,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Chakra Urban Spa | Bhubaneswar",
     description:
-      "Explore massage, facial, body and nail rituals at Chakra Urban Spa.",
+      "Explore massage, facial, body and nail rituals at Chakra Urban Spa in Bhubaneswar.",
     images: [images.chakraSpa.src],
   },
 };

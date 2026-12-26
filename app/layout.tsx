@@ -26,9 +26,9 @@ const cormorant = localFont({
   display: "swap",
 });
 
-const title = "TONI&GUY Salon Bhubaneswar | Best Salon in Infocity";
+const title = "TONI&GUY Salon in Bhubaneswar | Hair & Colour";
 const description =
-  "TONI&GUY Salon at Infocity, Patia, Bhubaneswar — professional hair styling, colour, treatments and personalised hairdressing. Book your appointment today.";
+  "Visit TONI&GUY at Infocity, Patia, Bhubaneswar for professional haircuts, styling, hair colour, treatments and bridal services. Explore services and book via WhatsApp.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(salon.url),
@@ -37,7 +37,6 @@ export const metadata: Metadata = {
     template: `%s | ${salon.name} Bhubaneswar`,
   },
   description,
-  keywords: [...salon.keywords],
   applicationName: salon.fullName,
   alternates: { canonical: "/" },
   openGraph: {

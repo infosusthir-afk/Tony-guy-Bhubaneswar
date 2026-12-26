@@ -54,10 +54,10 @@ export const salon = {
   },
 
   hours: {
-    label: "7 AM – 9 PM, daily",
-    /** Flip to true once the owner confirms; schema.org hours are only emitted when true. */
-    confirmed: false,
-    schema: "Mo-Su 07:00-21:00",
+    label: "10 AM – 9 PM, daily",
+    /** Owner-confirmed hours; schema.org hours are emitted only when confirmed. */
+    confirmed: true,
+    schema: "Mo-Su 10:00-21:00",
   },
 
   mapsUrl: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
@@ -71,13 +71,6 @@ export const salon = {
     { label: "YouTube", href: null as string | null },
   ],
 
-  keywords: [
-    "Toni & Guy Salon Bhubaneswar",
-    "Best Salon in Bhubaneswar",
-    "Hair Salon in Bhubaneswar",
-    "Salon in Infocity Bhubaneswar",
-    "Professional Hair Styling Bhubaneswar",
-  ],
 } as const;
 
 /** Primary appointment action. */

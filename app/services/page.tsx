@@ -46,14 +46,14 @@ const sectionPresentation: Record<
 } as const;
 
 export const metadata: Metadata = {
-  title: "TONI&GUY Hair & Beauty Services",
+  title: "Hair Salon Services",
   description:
-    "Explore TONI&GUY Bhubaneswar haircuts, colour, treatments, makeup and grooming services.",
+    "Explore haircuts, styling, hair colour, treatments, grooming and bridal services at TONI&GUY in Infocity, Patia, Bhubaneswar.",
   alternates: { canonical: "/services" },
   openGraph: {
-    title: "TONI&GUY Hair & Beauty Services | Bhubaneswar",
+    title: "Hair Salon Services | TONI&GUY Bhubaneswar",
     description:
-      "Discover professional haircuts, colour, treatments and occasion styling at TONI&GUY Bhubaneswar.",
+      "Discover professional haircuts, colour, treatments and occasion styling at TONI&GUY in Infocity, Patia, Bhubaneswar.",
     url: "/services",
     images: [
       {
@@ -66,9 +66,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "TONI&GUY Services | Bhubaneswar",
+    title: "Hair Salon Services | TONI&GUY Bhubaneswar",
     description:
-      "Explore professional hair, colour, treatment and occasion styling services at TONI&GUY Bhubaneswar.",
+      "Explore professional hair, colour, treatment and occasion styling services at TONI&GUY in Bhubaneswar.",
     images: [images.salonSpace.src],
   },
 };
